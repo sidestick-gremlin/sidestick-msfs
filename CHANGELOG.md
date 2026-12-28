@@ -13,7 +13,8 @@ pick it. What the add-on does and how to use it is in SideStick's guide, "Micros
 - **Unbind an axis in the sim before SideStick drives it**: when it's also bound there, the sim's binding wins.
 - **The A320neo's autopilot ignores the sim's own heading, altitude and speed**, so setting them does nothing there.
 - **Brakes at 60 % is 60 % of the pedal**, not of the braking: the sim makes a curve of it.
-- **MSFS 2024**: not checked yet, everything was checked on 2020. If you have it, tell us how it goes.
+- **MSFS 2024**: the add-on looks for it and should work the same, but nobody has checked it yet: everything was checked on 2020. If you have it, tell us
+  how it goes.
 
 ### Its log
 
