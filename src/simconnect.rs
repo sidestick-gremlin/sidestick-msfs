@@ -2864,8 +2864,11 @@ impl Drop for CutThrottles<'_, '_> {
 /// each one moves, and whether its 0 % is idle or the reverse ([`crate::measure::GENTLE`]). Every number held 2 s, each
 /// throttle cut after its turn (the sim's F1). Refused in the air or with the parking brake released, always; stopped, the
 /// throttles cut, as soon as the plane moves or a lever reads past 40 %. `tries`: the aircraft's own names read beside.
-pub fn gentle(needs: Option<PathBuf>, tries: &[(String, String)]) {
+pub fn gentle(needs: Option<PathBuf>, tries: &[(String, String)], only: &[String]) {
     use crate::measure as m;
+    let events: Vec<_> = (m::GENTLE.into_iter())
+        .filter(|(e, ..)| only.is_empty() || only.iter().any(|o| o == e))
+        .collect();
     let mut log = Log::open();
     let mut say = |text: String| {
         println!("{text}");
@@ -2948,7 +2951,7 @@ pub fn gentle(needs: Option<PathBuf>, tries: &[(String, String)]) {
         }
     };
     map(MEASURE_IDLE, m::IDLE_EVENT);
-    for (i, e) in m::GENTLE.iter().enumerate() {
+    for (i, (e, ..)) in events.iter().enumerate() {
         map(MEASURE_EVENT_FIRST + i as u32, e);
     }
     // SAFETY: the SDK's signature.
@@ -2998,16 +3001,16 @@ pub fn gentle(needs: Option<PathBuf>, tries: &[(String, String)]) {
         let _cut = CutThrottles(&sim);
         let mut why = watch(Duration::from_secs(1));
         say(format!("before: {}", shown()));
-        'run: for (i, e) in m::GENTLE.iter().enumerate() {
+        'run: for (i, &one) in events.iter().enumerate() {
             if why.is_some() {
                 break;
             }
-            say(format!("--- {e}"));
+            say(format!("--- {}", one.0));
             for percent in m::GENTLE_PERCENT {
                 sim.send(
                     MEASURE_EVENT_FIRST + i as u32,
                     MEASURE_DEF,
-                    m::axis_percent(percent),
+                    m::throttle_percent(one, percent),
                 );
                 why = watch(Duration::from_secs(2));
                 say(format!("  {percent:>2} % sent: {}", shown()));

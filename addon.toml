@@ -379,8 +379,8 @@ category = "Trim"
 mark = "while-held"
 
 # The values (format 10, IDEAS.md "Value commands"): a control that takes a number, a button's ("Set to", "Hold at", "Step")
-# and an axis's. `list.rs`'s VALUES, the same (a test): how the sim takes and reads each is there. `same`: the sim's other
-# names for the same thing. No `does`: an axis's only. An axis goes to its `rest` at Off (K11): 0 when left out, the throttle
+# and an axis's. `list.rs`'s VALUES, the same (a test): how the sim takes and reads each is there.
+# Every name the sim has for a thing is a control of its own, never another's `same`: what it moves depends on the aircraft. No `does`: an axis's only. An axis goes to its `rest` at Off (K11): 0 when left out, the throttle
 # at idle. `start`: in the catalogue from the start, the others added by the user.
 [[value_command]]
 key = "throttle"
@@ -390,7 +390,6 @@ unit = "%"
 range = [0, 100]
 does = [{ set = 100 }, { hold = 100 }]
 covers = ["throttle1", "throttle2", "throttle3", "throttle4"]
-same = ["AXIS_THROTTLE_SET", "THROTTLE_SET"]
 start = true
 
 [[value_command]]
@@ -399,7 +398,6 @@ event = "AXIS_AILERONS_SET"
 category = "Flight controls"
 unit = "%"
 range = [-100, 100]
-same = ["AILERON_SET"]
 start = true
 
 [[value_command]]
@@ -408,7 +406,6 @@ event = "AXIS_ELEVATOR_SET"
 category = "Flight controls"
 unit = "%"
 range = [-100, 100]
-same = ["ELEVATOR_SET"]
 start = true
 
 [[value_command]]
@@ -417,7 +414,6 @@ event = "AXIS_RUDDER_SET"
 category = "Flight controls"
 unit = "%"
 range = [-100, 100]
-same = ["RUDDER_SET"]
 start = true
 
 [[value_command]]
@@ -427,7 +423,6 @@ category = "Engine"
 unit = "%"
 range = [0, 100]
 does = [{ set = 100 }, { hold = 100 }]
-same = ["AXIS_THROTTLE1_SET", "THROTTLE1_SET"]
 
 [[value_command]]
 key = "throttle2"
@@ -436,7 +431,6 @@ category = "Engine"
 unit = "%"
 range = [0, 100]
 does = [{ set = 100 }, { hold = 100 }]
-same = ["AXIS_THROTTLE2_SET", "THROTTLE2_SET"]
 
 [[value_command]]
 key = "throttle3"
@@ -445,7 +439,6 @@ category = "Engine"
 unit = "%"
 range = [0, 100]
 does = [{ set = 100 }, { hold = 100 }]
-same = ["AXIS_THROTTLE3_SET", "THROTTLE3_SET"]
 
 [[value_command]]
 key = "throttle4"
@@ -454,7 +447,90 @@ category = "Engine"
 unit = "%"
 range = [0, 100]
 does = [{ set = 100 }, { hold = 100 }]
-same = ["AXIS_THROTTLE4_SET", "THROTTLE4_SET"]
+
+# The sim's two other families of throttles, controls of their own: what each moves depends on the aircraft (the A320neo's levers follow
+# the `_EX1` ones only).
+[[value_command]]
+key = "axis_throttle"
+event = "AXIS_THROTTLE_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+covers = ["axis_throttle1", "axis_throttle2", "axis_throttle3", "axis_throttle4"]
+
+[[value_command]]
+key = "axis_throttle1"
+event = "AXIS_THROTTLE1_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+
+[[value_command]]
+key = "axis_throttle2"
+event = "AXIS_THROTTLE2_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+
+[[value_command]]
+key = "axis_throttle3"
+event = "AXIS_THROTTLE3_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+
+[[value_command]]
+key = "axis_throttle4"
+event = "AXIS_THROTTLE4_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+
+[[value_command]]
+key = "throttle_set"
+event = "THROTTLE_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+covers = ["throttle1_set", "throttle2_set", "throttle3_set", "throttle4_set"]
+
+[[value_command]]
+key = "throttle1_set"
+event = "THROTTLE1_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+
+[[value_command]]
+key = "throttle2_set"
+event = "THROTTLE2_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+
+[[value_command]]
+key = "throttle3_set"
+event = "THROTTLE3_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+
+[[value_command]]
+key = "throttle4_set"
+event = "THROTTLE4_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
 
 [[value_command]]
 key = "mixture_set"
@@ -463,7 +539,6 @@ category = "Engine"
 unit = "%"
 range = [0, 100]
 does = [{ set = 100 }]
-same = ["AXIS_MIXTURE_SET"]
 
 [[value_command]]
 key = "prop_pitch_set"
@@ -472,7 +547,6 @@ category = "Engine"
 unit = "%"
 range = [0, 100]
 does = [{ set = 100 }]
-same = ["AXIS_PROPELLER_SET"]
 
 # Its share of the pedal, not of the braking: the sim makes a curve of it, so no "Step".
 [[value_command]]
@@ -501,7 +575,6 @@ category = "Flaps"
 unit = "%"
 range = [0, 100]
 does = [{ set = 50 }]
-same = ["AXIS_FLAPS_SET"]
 
 [[value_command]]
 key = "spoilers_set"
@@ -510,7 +583,6 @@ category = "Spoilers"
 unit = "%"
 range = [0, 100]
 does = [{ hold = 100 }, { set = 100 }, { step = 10 }]
-same = ["AXIS_SPOILER_SET"]
 
 [[value_command]]
 key = "elevator_trim_set"
@@ -520,7 +592,6 @@ unit = "%"
 range = [-100, 100]
 least = 0.1
 does = [{ step = 0.2 }, { set = 0 }]
-same = ["AXIS_ELEV_TRIM_SET"]
 
 [[value_command]]
 key = "aileron_trim_set_ex1"
@@ -530,7 +601,6 @@ unit = "%"
 range = [-100, 100]
 least = 0.1
 does = [{ step = 0.2 }, { set = 0 }]
-same = ["AILERON_TRIM_SET"]
 
 [[value_command]]
 key = "rudder_trim_set_ex1"
@@ -540,7 +610,86 @@ unit = "%"
 range = [-100, 100]
 least = 0.1
 does = [{ step = 0.2 }, { set = 0 }]
-same = ["RUDDER_TRIM_SET"]
+
+# The sim's other names for the controls above. Measured too: the A320neo ignores the mixture's and the propeller's, and its elevator trim's goes the
+# other way than the 172's.
+[[value_command]]
+key = "aileron_set"
+event = "AILERON_SET"
+category = "Flight controls"
+unit = "%"
+range = [-100, 100]
+
+[[value_command]]
+key = "elevator_set"
+event = "ELEVATOR_SET"
+category = "Flight controls"
+unit = "%"
+range = [-100, 100]
+
+[[value_command]]
+key = "rudder_set"
+event = "RUDDER_SET"
+category = "Flight controls"
+unit = "%"
+range = [-100, 100]
+
+[[value_command]]
+key = "axis_mixture_set"
+event = "AXIS_MIXTURE_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }]
+
+[[value_command]]
+key = "axis_propeller_set"
+event = "AXIS_PROPELLER_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }]
+
+[[value_command]]
+key = "axis_flaps_set"
+event = "AXIS_FLAPS_SET"
+category = "Flaps"
+unit = "%"
+range = [0, 100]
+does = [{ set = 50 }]
+
+[[value_command]]
+key = "axis_spoiler_set"
+event = "AXIS_SPOILER_SET"
+category = "Spoilers"
+unit = "%"
+range = [0, 100]
+does = [{ hold = 100 }, { set = 100 }, { step = 10 }]
+
+[[value_command]]
+key = "axis_elev_trim_set"
+event = "AXIS_ELEV_TRIM_SET"
+category = "Trim"
+unit = "%"
+range = [-100, 100]
+least = 0.1
+does = [{ step = 0.2 }, { set = 0 }]
+
+[[value_command]]
+key = "aileron_trim_set"
+event = "AILERON_TRIM_SET"
+category = "Trim"
+unit = "%"
+range = [-100, 100]
+does = [{ step = 1 }, { set = 0 }]
+
+[[value_command]]
+key = "rudder_trim_set"
+event = "RUDDER_TRIM_SET"
+category = "Trim"
+unit = "%"
+range = [-100, 100]
+does = [{ step = 1 }, { set = 0 }]
 
 [[value_command]]
 key = "heading_bug_set"

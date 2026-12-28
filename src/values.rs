@@ -1007,7 +1007,7 @@ mod tests {
     #[test]
     fn what_steps_has_one_lane() {
         assert!(stepped().all(|(i, _)| VALUES[i].covers.is_empty()));
-        assert!(stepped().count() == 9);
+        assert!(stepped().count() == 13);
     }
 
     /// What goes out now, raw, by key.

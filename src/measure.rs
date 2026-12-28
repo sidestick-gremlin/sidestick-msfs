@@ -961,23 +961,26 @@ pub fn write_arg(name: &str, number: &str) -> Option<(String, String, f64)> {
     (!name.is_empty() && value.is_finite()).then(|| (name.into(), unit.trim().into(), value))
 }
 
-/// The throttles `--gentle` moves: the add-on's (`AXIS_…`), then the ones MSFS itself sends for a bound axis (`…_AXIS_SET_EX1`,
-/// heard with the probe, the plane's own levers following): which engines and which levers does each move?
-pub const GENTLE: [&str; 5] = [
-    "AXIS_THROTTLE_SET",
-    "AXIS_THROTTLE1_SET",
-    "THROTTLE_AXIS_SET_EX1",
-    "THROTTLE1_AXIS_SET_EX1",
-    "THROTTLE2_AXIS_SET_EX1",
+/// The throttles `--gentle` moves, each with the numbers of its idle and its full power: the add-on's (`AXIS_…`), the ones MSFS itself sends
+/// for a bound axis (`…_AXIS_SET_EX1`, heard with the probe), then what it sends right after them, and when the cockpit's lever is dragged
+/// (`THROTTLE1_SET`): which engines and which levers does each move?
+pub const GENTLE: [(&str, i64, i64); 7] = [
+    ("AXIS_THROTTLE_SET", -16383, 16383),
+    ("AXIS_THROTTLE1_SET", -16383, 16383),
+    ("THROTTLE_AXIS_SET_EX1", -16383, 16383),
+    ("THROTTLE1_AXIS_SET_EX1", -16383, 16383),
+    ("THROTTLE2_AXIS_SET_EX1", -16383, 16383),
+    ("THROTTLE_SET", 0, 16383),
+    ("THROTTLE1_SET", 0, 16383),
 ];
 
 /// What each is sent, in percent of the axis' range: never more than 30, engines running. Not less than 30 once: the A320neo's
 /// levers stay at idle up to about a quarter.
 pub const GENTLE_PERCENT: [i64; 3] = [10, 30, 0];
 
-/// A percent of an axis event's range (-16383 to 16383).
-pub fn axis_percent(percent: i64) -> i64 {
-    -16383 + percent * 32766 / 100
+/// A percent of a throttle's range, from its idle to its full power.
+pub fn throttle_percent((_, idle, full): (&str, i64, i64), percent: i64) -> i64 {
+    idle + percent * (full - idle) / 100
 }
 
 /// Why `--gentle` stops at once, every throttle cut: the plane moves, or an engine's lever reads far above what was sent.
@@ -999,9 +1002,10 @@ mod tests {
 
     #[test]
     fn gentle_is_thirty_percent_at_most_and_stops() {
-        assert_eq!(axis_percent(0), -16383);
-        assert_eq!(axis_percent(100), 16383);
-        assert_eq!(axis_percent(10), -13107);
+        assert_eq!(throttle_percent(GENTLE[0], 0), -16383);
+        assert_eq!(throttle_percent(GENTLE[0], 100), 16383);
+        assert_eq!(throttle_percent(GENTLE[0], 10), -13107);
+        assert_eq!(throttle_percent(GENTLE[6], 30), 4914);
         assert!(GENTLE_PERCENT.iter().all(|p| (0..=30).contains(p)));
         assert_eq!(gentle_stop(0.2, &[10.0, -20.0]), None);
         assert!(gentle_stop(f64::NAN, &[0.0]).is_some());
@@ -1009,7 +1013,7 @@ mod tests {
         assert!(gentle_stop(1.5, &[0.0]).unwrap().contains("moves"));
         assert!(gentle_stop(0.0, &[0.0, 45.0]).unwrap().contains("engine 2"));
         let catalogue = include_str!("../catalogue.toml");
-        for e in GENTLE {
+        for (e, ..) in GENTLE {
             assert!(catalogue.contains(&format!("{{ name = \"{e}\"")), "{e}");
         }
     }

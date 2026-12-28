@@ -38,7 +38,7 @@ does not have reads 0 with no error: watch the plane itself. In the air it refus
 
 **The throttles, gently** (IDEAS.md value commands: the add-on's against the ones MSFS sends for a bound axis): a jet on the ground, engines running, **parking brake set**, SideStick Off, hands off
 the levers: `cargo run -- --gentle --try "L:INI_AUTOTHRUST_TLA:1" --try "L:INI_AUTOTHRUST_TLA:2"` (the A320neo's own lever angles): each throttle at 10, 30 then
-0 % for 2 s, then cut; about 50 s. It refuses with the parking brake released and cuts everything if the plane moves or a lever reads past 40 %.
+0 % for 2 s, then cut; about 50 s (`--only <event>`, repeatable, for some of them). It refuses with the parking brake released and cuts everything if the plane moves or a lever reads past 40 %.
 
 **Which reading is the lever?** `cargo run -- --watch-lever target/lever.tsv [--seconds 180] [--try "L:NAME"]`: a
 flight loaded, it only listens (nothing sent) while you move **one** throttle lever; each change of the 258 engine
