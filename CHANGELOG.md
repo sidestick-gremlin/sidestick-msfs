@@ -2,7 +2,7 @@
 
 Each version in a few lines. SideStick's own changes are in its change log.
 
-## MSFS add-on 0.9.1 (not released yet)
+## MSFS add-on 0.9.1 (2026-12-28)
 
 **The first public version**, for SideStick 0.9 and later. With SideStick 0.9.2, there's nothing to download by hand: switch off, then
 Settings › Add-ons › **Add**. Before that, download the zip, don't unzip it: switch off, then Settings › Add-ons › **Add from a zip…** and
