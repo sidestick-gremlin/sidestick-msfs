@@ -375,11 +375,11 @@ mod tests {
         let on = |name: &str| GameCommand::typed("msfs", name).unwrap();
         let now = Duration::ZERO;
         let line = |name, act| verdict(Some((&file, &link)), &on(name), act, now).unwrap();
-        // By a twin's name too: the wire says the key.
+        // By the event's name: the wire says its key, never that of another event for the same thing.
         assert_eq!(
             ask(&line("AXIS_FLAPS_SET", StepAct::Set(a(33.0)))),
             Some(Ask::Put {
-                key: "flaps_set".into(),
+                key: "axis_flaps_set".into(),
                 to: 33.0
             })
         );

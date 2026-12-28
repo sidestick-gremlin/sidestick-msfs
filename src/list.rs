@@ -453,8 +453,8 @@ const THROTTLE: (i32, i32) = (-16384, 16384);
 const AXIS_THROTTLE: (i32, i32) = (-16383, 16383);
 const PLAIN_THROTTLE: (i32, i32) = (0, 16384);
 
-/// The first list (IDEAS.md "Value commands", "The review of the second pass", point 6's table: **one event per
-/// thing**, for buttons and axes both), in `addon.toml`'s order. The first four keys are the axes' of format 6, kept.
+/// The first list (IDEAS.md "Value commands", "The review of the second pass", point 6's table), then the sim's other names for
+/// the same things: **every one is a control of its own**, the user's to pick, as what each moves depends on the aircraft. In `addon.toml`'s order. The first four keys are the axes' of format 6, kept.
 pub const VALUES: &[ValueOut] = &[
     ValueOut {
         covers: &["throttle1", "throttle2", "throttle3", "throttle4"],
@@ -533,6 +533,42 @@ pub const VALUES: &[ValueOut] = &[
         "RUDDER_TRIM_SET_EX1",
         "RUDDER TRIM PCT",
     ),
+    // The sim's other names for the controls above.
+    percent("aileron_set", "AILERON_SET", -100.0, (16383, -16383)),
+    percent("elevator_set", "ELEVATOR_SET", -100.0, (-16383, 16383)),
+    percent("rudder_set", "RUDDER_SET", -100.0, (-16383, 16383)),
+    percent("axis_mixture_set", "AXIS_MIXTURE_SET", 0.0, (-16383, 16383)),
+    percent(
+        "axis_propeller_set",
+        "AXIS_PROPELLER_SET",
+        0.0,
+        (-16383, 16383),
+    ),
+    percent("axis_flaps_set", "AXIS_FLAPS_SET", 0.0, (-16383, 16383)),
+    ValueOut {
+        read: Some(Read {
+            simvar: "SPOILERS HANDLE POSITION",
+            unit: "percent over 100",
+            times: 100.0,
+        }),
+        ..percent("axis_spoiler_set", "AXIS_SPOILER_SET", 0.0, (-16383, 16383))
+    },
+    trim(
+        "axis_elev_trim_set",
+        "AXIS_ELEV_TRIM_SET",
+        "ELEVATOR TRIM PCT",
+    ),
+    // Whole percents.
+    ValueOut {
+        least: 1.0,
+        way: Way::Event(-100, 100),
+        ..trim("aileron_trim_set", "AILERON_TRIM_SET", "AILERON TRIM PCT")
+    },
+    ValueOut {
+        least: 1.0,
+        way: Way::Event(-100, 100),
+        ..trim("rudder_trim_set", "RUDDER_TRIM_SET", "RUDDER TRIM PCT")
+    },
     ValueOut {
         round: true,
         ..plain(
@@ -1024,7 +1060,30 @@ mod catalogue_command_tests {
         assert!(!file.takes_value("MY_SETTING_TOGGLE", Some(&c)));
     }
 
-    /// The sim's three families of throttles don't move the same things on every aircraft: none is another's name, each sends its own event.
+    /// No control is grayed as another's name: what each moves depends on the aircraft, so all of them are the user's to pick.
+    #[test]
+    fn no_control_is_the_same_as_another() {
+        let file =
+            sidestick_core::game::addon::AddonFile::parse(include_str!("../addon.toml")).unwrap();
+        for v in &file.value_commands {
+            assert!(v.same.is_empty(), "{}", v.event);
+        }
+        // Each name the measuring probe knows is one, sent as itself.
+        for name in [
+            "AXIS_FLAPS_SET",
+            "AXIS_MIXTURE_SET",
+            "AILERON_TRIM_SET",
+            "RUDDER_SET",
+        ] {
+            let key = &file.value_named(name).unwrap().key;
+            assert!(
+                VALUES.iter().any(|v| v.key == key && v.event == name),
+                "{name}"
+            );
+        }
+    }
+
+    /// The sim's three families of throttles, each sending its own event.
     #[test]
     fn the_throttles_are_controls_of_their_own() {
         let file =
@@ -1036,7 +1095,6 @@ mod catalogue_command_tests {
                 (format!("THROTTLE{n}_SET"), 8192.0),
             ] {
                 let said = file.value_named(&event).unwrap();
-                assert!(!said.is_twin(&event), "{event}");
                 let ours = VALUES.iter().find(|v| v.key == said.key).unwrap();
                 assert_eq!(ours.event, event);
                 assert_eq!(ours.sim_number(50.0), half, "{event}");
