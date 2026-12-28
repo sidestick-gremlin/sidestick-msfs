@@ -1,0 +1,35 @@
+[package]
+name = "sidestick-msfs"
+description = "SideStick's Microsoft Flight Simulator add-on: reads the sim through SimConnect and sends it SideStick's commands."
+# The add-on's own, the same as addon.toml's (a test checks it).
+version = "0.9.1"
+edition = "2024"
+# With an additional permission for SimConnect, under the GPL's section 7: SIMCONNECT-PERMISSION.txt.
+license = "GPL-3.0-only"
+repository = "https://github.com/sidestick-gremlin/sidestick-msfs"
+publish = false
+default-run = "msfs-telemetry"
+
+[[bin]]
+name = "msfs-telemetry"
+path = "src/main.rs"
+
+# The names probe for MSFS 2024 (docs/COMMANDS.md): double-clicked, facts only. Not in the zip.
+[[bin]]
+name = "msfs-names-probe"
+path = "src/bin/msfs-names-probe.rs"
+
+# Nothing of SideStick's linked in (the SimConnect permission covers what's in this exe, and SideStick's code hasn't got it): the
+# add-on writes its lines itself, its tests check them with SideStick's own reader. From the oldest SideStick that addon.toml's
+# `needs_sidestick` names, by its commit: 0.9.0's.
+[dev-dependencies]
+sidestick-core = { git = "https://github.com/sidestick-gremlin/sidestick", rev = "0c1a3fad01fc91c9ae9c33db1efe4055b835de70" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_LibraryLoader", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading", "Win32_Security", "Win32_System_Console"] }
+
+[lints.rust]
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

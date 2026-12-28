@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SideStick's MSFS add-on: third-party licences</title>
+<style>
+  body { font-family: "Segoe UI", sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  h2 { margin-top: 2.5rem; border-bottom: 1px solid #ccc; }
+  pre { white-space: pre-wrap; background: #f6f6f6; padding: 1rem; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<h1>Third-party licences</h1>
+<p>SideStick's MSFS add-on is free software under the GNU GPL version 3 (<code>LICENSE</code>, beside this file), with an additional
+permission (<code>SIMCONNECT-PERMISSION.txt</code>). It is built with the open-source libraries below, each under its own licence.
+Thanks to their authors.</p>
+{{#each licenses}}
+<h2 id="{{id}}">{{name}}</h2>
+<p>Used by:</p>
+<ul>
+{{#each used_by}}
+  <li>{{#if crate.repository}}<a href="{{crate.repository}}">{{crate.name}} {{crate.version}}</a>{{else}}{{crate.name}} {{crate.version}}{{/if}}</li>
+{{/each}}
+</ul>
+<pre>{{text}}</pre>
+{{/each}}
+</body>
+</html>

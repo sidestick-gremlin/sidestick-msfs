@@ -1,0 +1,620 @@
+format = 11
+signature = "msfs"
+# Its own version, and the SideStick it needs in words (format 11): read alone first, whatever the rest says.
+version = "0.9.1"
+needs_sidestick = "0.9"
+game = "Microsoft Flight Simulator"
+# Its short name, where room is short: the card's "Add-on for MSFS 2020".
+short = "MSFS"
+reads = "2020"
+exe = "msfs-telemetry.exe"
+# Names of the user's ("Type a name", format 3): an aircraft maker's own lever, any SimConnect variable.
+typed_names = true
+# Commands of the user's too (format 7): their names that send, an event by its SimConnect name.
+typed_commands = true
+# The ways an MSFS event is taken (format 9): it has no stop, so no "held".
+command_ways = ["one-shot", "while-held"]
+
+# Values of the user's own (format 11): a control we haven't measured, or an aircraft's own `L:` name, set directly.
+[typed_values]
+variables = ["L:"]
+watch = "watch the plane"
+try_when = "Switch on with a flight loaded to try it"
+
+# The "+ Add…" form's words (format 4), MSFS's own: SideStick says nothing of MSFS by itself. An `L:` name MSFS has never
+# seen reads 0 with no error (the probe), so it is never orange: the hint and the refusal say what to do.
+[typed_form]
+example = "L:XMLVAR_Gear_Lever"
+command_example = "GEAR_TOGGLE"
+unit_hint = "SimConnect's unit: number, bool, knots"
+unchecked = ["L:"]
+unchecked_hint = "MSFS answers 0 to an L: name it doesn't have: move the control and watch."
+same_reading = "Did the lever move? Check the name."
+
+# "Can't find SimConnect", "Find it…": the file the user points at when the sim's own isn't found.
+[needs]
+file = "SimConnect.dll"
+name = "SimConnect"
+
+# The aircraft's category first, the broadest (an entry reads "Airplane piston 2"): `list.rs` declares
+# the sim's text states first.
+[[state]]
+key = "category"
+name = "Aircraft category"
+values = ["airplane", "helicopter", "other"]
+# Its values read alone in an entry ("Helicopter"), though the engine type has "helicopter" too.
+plain = true
+# What a game state is used for, not an action's input: left out of the actions page's list.
+game_states_only = true
+
+[[state]]
+key = "gear-handle"
+name = "Gear handle"
+values = ["up", "down"]
+
+[[state]]
+key = "gear-left"
+name = "Left gear"
+values = ["up", "moving", "down"]
+
+[[state]]
+key = "gear-center"
+name = "Center gear"
+values = ["up", "moving", "down"]
+
+[[state]]
+key = "gear-right"
+name = "Right gear"
+values = ["up", "moving", "down"]
+
+[[state]]
+key = "gear-retractable"
+name = "Retractable gear"
+values = ["no", "yes"]
+
+[[state]]
+key = "parking-brake"
+name = "Parking brake"
+values = ["off", "on"]
+
+[[state]]
+key = "light-nav"
+name = "Nav lights"
+values = ["off", "on"]
+
+[[state]]
+key = "light-beacon"
+name = "Beacon"
+values = ["off", "on"]
+
+[[state]]
+key = "light-landing"
+name = "Landing lights"
+values = ["off", "on"]
+
+[[state]]
+key = "light-taxi"
+name = "Taxi lights"
+values = ["off", "on"]
+
+[[state]]
+key = "light-strobe"
+name = "Strobes"
+values = ["off", "on"]
+
+[[state]]
+key = "on-ground"
+name = "On the ground"
+values = ["no", "yes"]
+
+[[state]]
+key = "stall-warning"
+name = "Stall warning"
+values = ["off", "on"]
+
+[[state]]
+key = "overspeed-warning"
+name = "Overspeed warning"
+values = ["off", "on"]
+
+[[state]]
+key = "autopilot"
+name = "Autopilot"
+values = ["off", "on"]
+
+[[state]]
+key = "autopilot-heading"
+name = "Autopilot heading"
+values = ["off", "on"]
+
+[[state]]
+key = "autopilot-altitude"
+name = "Autopilot altitude"
+values = ["off", "on"]
+
+[[state]]
+key = "autopilot-nav"
+name = "Autopilot NAV"
+values = ["off", "on"]
+
+[[state]]
+key = "autopilot-approach"
+name = "Autopilot approach"
+values = ["off", "on"]
+
+[[state]]
+key = "autopilot-vertical"
+name = "Autopilot vertical speed"
+values = ["off", "on"]
+
+[[state]]
+key = "engine-type"
+name = "Engine type"
+values = ["piston", "turboprop", "jet", "helicopter", "none", "other"]
+game_states_only = true
+
+[[state]]
+key = "engine-count"
+name = "Engine count"
+values = ["0", "1", "2", "3", "4", "more"]
+game_states_only = true
+
+[[number]]
+key = "flaps"
+name = "Flaps"
+unit = "notch"
+margin = 0
+shown = "notch"
+shown_many = "notches"
+whole = true
+
+[[number]]
+key = "airspeed"
+name = "Airspeed"
+unit = "knots"
+margin = 5
+shown = "kt"
+
+[[number]]
+key = "altitude"
+name = "Altitude"
+unit = "feet"
+margin = 50
+shown = "ft"
+
+[[number]]
+key = "vertical-speed"
+name = "Vertical speed"
+unit = "feet-per-minute"
+margin = 100
+shown = "ft/min"
+
+# The controls catalogue (format 9, IDEAS.md "The controls catalogue"): its starting categories and what files a control in
+# each. The words first, whole parts of the event's name (a plural and a number allowed), the first category that matches;
+# then the SDK's page. A control matching nothing goes to "Other". Counted by a test (`list.rs`).
+[[control_category]]
+key = "autopilot"
+name = "Autopilot"
+words = ["AP_"]
+pages = ["Autopilot/Flight Assist"]
+
+[[control_category]]
+key = "lights"
+name = "Lights"
+words = ["LIGHT", "STROBE"]
+
+[[control_category]]
+key = "brakes"
+name = "Brakes"
+words = ["BRAKE", "AUTOBRAKE"]
+
+[[control_category]]
+key = "gear"
+name = "Gear"
+words = ["GEAR"]
+
+[[control_category]]
+key = "flaps"
+name = "Flaps"
+words = ["FLAP"]
+
+[[control_category]]
+key = "spoilers"
+name = "Spoilers"
+words = ["SPOILER"]
+
+[[control_category]]
+key = "engine"
+name = "Engine"
+words = ["THROTTLE", "MIXTURE", "PROP", "PROPELLER", "ENGINE", "ENG", "MAGNETO"]
+pages = ["Engine"]
+
+[[control_category]]
+key = "trim"
+name = "Trim"
+words = ["TRIM"]
+
+[[control_category]]
+key = "radios"
+name = "Radios"
+words = ["COM", "NAV", "ADF", "XPNDR", "TRANSPONDER"]
+pages = ["Radio Navigation"]
+
+[[control_category]]
+key = "view"
+name = "View"
+words = ["VIEW"]
+pages = ["View/Camera"]
+
+[[control_category]]
+key = "flight-controls"
+name = "Flight controls"
+pages = ["Flight Control"]
+
+[[control_category]]
+key = "electrical"
+name = "Electrical"
+pages = ["Electrical"]
+
+[[control_category]]
+key = "fuel"
+name = "Fuel"
+pages = ["Fuel System"]
+
+[[control_category]]
+key = "instruments"
+name = "Instruments"
+pages = ["Instrumentation"]
+
+[[control_category]]
+key = "aircraft"
+name = "Aircraft"
+pages = ["Aircraft Misc."]
+
+[[control_category]]
+key = "helicopter"
+name = "Helicopter"
+pages = ["Helicopter Specific"]
+
+# A name that takes a value, when the SDK's list doesn't have it: never a button's plain command.
+[value_names]
+starts = ["AXIS"]
+parts = ["SET"]
+
+# What SideStick may send (format 5, output to the game): `list.rs`'s COMMANDS, the same (a test checks it).
+
+[[command]]
+key = "gear_toggle"
+name = "Toggle the landing gear"
+event = "GEAR_TOGGLE"
+category = "Gear"
+
+[[command]]
+key = "gear_up"
+name = "Landing gear up"
+event = "GEAR_UP"
+category = "Gear"
+
+[[command]]
+key = "gear_down"
+name = "Landing gear down"
+event = "GEAR_DOWN"
+category = "Gear"
+
+[[command]]
+key = "flaps_incr"
+name = "Flaps one notch down"
+event = "FLAPS_INCR"
+category = "Flaps"
+
+[[command]]
+key = "flaps_decr"
+name = "Flaps one notch up"
+event = "FLAPS_DECR"
+category = "Flaps"
+
+[[command]]
+key = "parking_brakes"
+name = "Toggle the parking brake"
+event = "PARKING_BRAKES"
+category = "Brakes"
+
+[[command]]
+key = "landing_lights_toggle"
+name = "Toggle the landing lights"
+event = "LANDING_LIGHTS_TOGGLE"
+category = "Lights"
+
+[[command]]
+key = "taxi_lights_toggle"
+name = "Toggle the taxi lights"
+event = "TOGGLE_TAXI_LIGHTS"
+category = "Lights"
+
+[[command]]
+key = "nav_lights_toggle"
+name = "Toggle the navigation lights"
+event = "TOGGLE_NAV_LIGHTS"
+category = "Lights"
+
+[[command]]
+key = "beacon_toggle"
+name = "Toggle the beacon"
+event = "TOGGLE_BEACON_LIGHTS"
+category = "Lights"
+
+[[command]]
+key = "strobes_toggle"
+name = "Toggle the strobes"
+event = "STROBES_TOGGLE"
+category = "Lights"
+
+[[command]]
+key = "ap_master"
+name = "Toggle the autopilot"
+event = "AP_MASTER"
+category = "Autopilot"
+
+# Held commands (format 8): SideStick sends `start` and `stop`. "Brakes", both held full, is there for old profiles only (format
+# 10's `hidden`): the two brakes are values now, below. A trim repeated while held, every 100 ms, never while the sim is paused.
+[[command]]
+key = "brakes"
+name = "Brakes"
+category = "Brakes"
+mark = "holdable"
+hidden = true
+
+[[command]]
+key = "elev_trim_up"
+name = "Elevator trim up"
+event = "ELEV_TRIM_UP"
+category = "Trim"
+mark = "while-held"
+
+[[command]]
+key = "elev_trim_dn"
+name = "Elevator trim down"
+event = "ELEV_TRIM_DN"
+category = "Trim"
+mark = "while-held"
+
+# The values (format 10, IDEAS.md "Value commands"): a control that takes a number, a button's ("Set to", "Hold at", "Step")
+# and an axis's. `list.rs`'s VALUES, the same (a test): how the sim takes and reads each is there. `same`: the sim's other
+# names for the same thing. No `does`: an axis's only. An axis goes to its `rest` at Off (K11): 0 when left out, the throttle
+# at idle. `start`: in the catalogue from the start, the others added by the user.
+[[value_command]]
+key = "throttle"
+event = "THROTTLE_AXIS_SET_EX1"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+covers = ["throttle1", "throttle2", "throttle3", "throttle4"]
+same = ["AXIS_THROTTLE_SET", "THROTTLE_SET"]
+start = true
+
+[[value_command]]
+key = "ailerons"
+event = "AXIS_AILERONS_SET"
+category = "Flight controls"
+unit = "%"
+range = [-100, 100]
+same = ["AILERON_SET"]
+start = true
+
+[[value_command]]
+key = "elevator"
+event = "AXIS_ELEVATOR_SET"
+category = "Flight controls"
+unit = "%"
+range = [-100, 100]
+same = ["ELEVATOR_SET"]
+start = true
+
+[[value_command]]
+key = "rudder"
+event = "AXIS_RUDDER_SET"
+category = "Flight controls"
+unit = "%"
+range = [-100, 100]
+same = ["RUDDER_SET"]
+start = true
+
+[[value_command]]
+key = "throttle1"
+event = "THROTTLE1_AXIS_SET_EX1"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+same = ["AXIS_THROTTLE1_SET", "THROTTLE1_SET"]
+
+[[value_command]]
+key = "throttle2"
+event = "THROTTLE2_AXIS_SET_EX1"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+same = ["AXIS_THROTTLE2_SET", "THROTTLE2_SET"]
+
+[[value_command]]
+key = "throttle3"
+event = "THROTTLE3_AXIS_SET_EX1"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+same = ["AXIS_THROTTLE3_SET", "THROTTLE3_SET"]
+
+[[value_command]]
+key = "throttle4"
+event = "THROTTLE4_AXIS_SET_EX1"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+same = ["AXIS_THROTTLE4_SET", "THROTTLE4_SET"]
+
+[[value_command]]
+key = "mixture_set"
+event = "MIXTURE_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }]
+same = ["AXIS_MIXTURE_SET"]
+
+[[value_command]]
+key = "prop_pitch_set"
+event = "PROP_PITCH_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }]
+same = ["AXIS_PROPELLER_SET"]
+
+# Its share of the pedal, not of the braking: the sim makes a curve of it, so no "Step".
+[[value_command]]
+key = "axis_left_brake_set"
+event = "AXIS_LEFT_BRAKE_SET"
+category = "Brakes"
+unit = "%"
+range = [0, 100]
+start = true
+does = [{ hold = 100 }, { set = 100 }]
+
+[[value_command]]
+key = "axis_right_brake_set"
+event = "AXIS_RIGHT_BRAKE_SET"
+category = "Brakes"
+unit = "%"
+range = [0, 100]
+start = true
+does = [{ hold = 100 }, { set = 100 }]
+
+# In percent, the notches being each aircraft's; one up and one down are commands (above), so no "Step".
+[[value_command]]
+key = "flaps_set"
+event = "FLAPS_SET"
+category = "Flaps"
+unit = "%"
+range = [0, 100]
+does = [{ set = 50 }]
+same = ["AXIS_FLAPS_SET"]
+
+[[value_command]]
+key = "spoilers_set"
+event = "SPOILERS_SET"
+category = "Spoilers"
+unit = "%"
+range = [0, 100]
+does = [{ hold = 100 }, { set = 100 }, { step = 10 }]
+same = ["AXIS_SPOILER_SET"]
+
+[[value_command]]
+key = "elevator_trim_set"
+event = "ELEVATOR_TRIM_SET"
+category = "Trim"
+unit = "%"
+range = [-100, 100]
+least = 0.1
+does = [{ step = 0.2 }, { set = 0 }]
+same = ["AXIS_ELEV_TRIM_SET"]
+
+[[value_command]]
+key = "aileron_trim_set_ex1"
+event = "AILERON_TRIM_SET_EX1"
+category = "Trim"
+unit = "%"
+range = [-100, 100]
+least = 0.1
+does = [{ step = 0.2 }, { set = 0 }]
+same = ["AILERON_TRIM_SET"]
+
+[[value_command]]
+key = "rudder_trim_set_ex1"
+event = "RUDDER_TRIM_SET_EX1"
+category = "Trim"
+unit = "%"
+range = [-100, 100]
+least = 0.1
+does = [{ step = 0.2 }, { set = 0 }]
+same = ["RUDDER_TRIM_SET"]
+
+[[value_command]]
+key = "heading_bug_set"
+event = "HEADING_BUG_SET"
+category = "Autopilot"
+unit = "°"
+range = [0, 359]
+round = true
+does = [{ step = 5 }, { set = 0 }]
+
+[[value_command]]
+key = "ap_alt_var_set_english"
+event = "AP_ALT_VAR_SET_ENGLISH"
+category = "Autopilot"
+unit = "ft"
+range = [0, 50000]
+does = [{ step = 100 }, { set = 10000 }]
+
+[[value_command]]
+key = "ap_spd_var_set"
+event = "AP_SPD_VAR_SET"
+category = "Autopilot"
+unit = "kt"
+range = [0, 400]
+does = [{ step = 1 }, { set = 100 }]
+
+[[value_command]]
+key = "ap_vs_var_set_english"
+event = "AP_VS_VAR_SET_ENGLISH"
+category = "Autopilot"
+unit = "ft/min"
+range = [-5000, 5000]
+least = 100
+does = [{ step = 100 }, { set = 0 }]
+
+[[value_command]]
+key = "kohlsman_set"
+event = "KOHLSMAN_SET"
+category = "Instruments"
+unit = "hPa"
+range = [950, 1050]
+does = [{ step = 1 }, { set = 1013 }]
+
+[[value_command]]
+key = "landing_lights_set"
+event = "LANDING_LIGHTS_SET"
+category = "Lights"
+switch = true
+does = [{ set = 1 }]
+
+[[value_command]]
+key = "taxi_lights_set"
+event = "TAXI_LIGHTS_SET"
+category = "Lights"
+switch = true
+does = [{ set = 1 }]
+
+[[value_command]]
+key = "nav_lights_set"
+event = "NAV_LIGHTS_SET"
+category = "Lights"
+switch = true
+does = [{ set = 1 }]
+
+[[value_command]]
+key = "beacon_lights_set"
+event = "BEACON_LIGHTS_SET"
+category = "Lights"
+switch = true
+does = [{ set = 1 }]
+
+[[value_command]]
+key = "strobes_set"
+event = "STROBES_SET"
+category = "Lights"
+switch = true
+does = [{ set = 1 }]

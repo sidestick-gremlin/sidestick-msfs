@@ -1,0 +1,24 @@
+# A hand-written recording (the recorder's format: ms since the start, then what the sim said), standing in for a
+# recorded flight (IDEAS.md "The MSFS add-on, its first step", point 7). The data's columns: list.rs VARS'
+# order (gear-handle, gear-left, gear-center, gear-right, gear-retractable, parking-brake, light-nav, light-beacon,
+# light-landing, light-taxi, light-strobe, on-ground, stall-warning, overspeed-warning, autopilot,
+# autopilot-heading, autopilot-altitude, autopilot-nav, autopilot-approach, autopilot-vertical, flaps, airspeed,
+# altitude, vertical-speed, engine-type, engine-count); the category comes as its own `text` line.
+0 open 11.0 KittyHawk
+5 event Sim 0
+5 event Pause 0
+2000 event FlightLoaded 0
+2000 event AircraftLoaded 0
+9000 event SimStart 0
+9000 event Sim 1
+9010 data 1 1 1 1 1 1 1 1 0 1 0 1 0 0 0 0 0 0 0 0 0 0 1500 0 0 1
+9015 text category Airplane
+12000 data 1 1 1 1 1 0 1 1 1 1 1 1 0 0 0 0 0 0 0 0 1 35.5 1500 0 0 1
+20000 data 1 1 1 1 1 0 1 1 1 0 1 0 0 0 0 0 0 0 0 0 1 82 1560 700 0 1
+21000 data 0 0.4 0.5 0.4 1 0 1 1 1 0 1 0 0 0 0 0 0 0 0 0 0 95 1700 900 0 1
+24000 data 0 0 0 0 1 0 1 1 1 0 1 0 0 0 1 1 1 0 0 0 0 130 2100 800 0 1
+30000 event Pause 1
+35000 event Pause 0
+40000 event SimStop 0
+40000 event Sim 0
+45000 quit

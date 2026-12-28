@@ -1,0 +1,10 @@
+SideStick's Microsoft Flight Simulator add-on is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License version 3, as published by the Free Software Foundation (the full text: the
+LICENSE file beside this one).
+
+Additional permission under GNU GPL version 3 section 7
+
+If you modify this Program, or any covered work, by linking or combining it with Microsoft's SimConnect
+library (SimConnect.dll, or a modified version of that library), containing parts covered by the terms of
+the Microsoft Flight Simulator SDK licence, the licensors of this Program grant you additional permission to
+convey the resulting work. This add-on does not ship SimConnect.dll: it loads the copy installed with the sim.

@@ -1,0 +1,2 @@
+# Same line endings on the Mac and the PC: LF in the repo and in checkouts.
+* text=auto eol=lf
