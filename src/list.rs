@@ -448,6 +448,10 @@ const fn switch(key: &'static str, event: &'static str) -> ValueOut {
 /// A320neo's, whose detents read them) where `AXIS_THROTTLE_SET` moves its engines only; -16384 (idle, 0 %) to 16384, exact on
 /// the 172.
 const THROTTLE: (i32, i32) = (-16384, 16384);
+/// The sim's two other families, controls of their own and not other names of the first: what each moves depends on the aircraft. On the TBM
+/// 930 all three give the same power and none moves the cockpit's lever.
+const AXIS_THROTTLE: (i32, i32) = (-16383, 16383);
+const PLAIN_THROTTLE: (i32, i32) = (0, 16384);
 
 /// The first list (IDEAS.md "Value commands", "The review of the second pass", point 6's table: **one event per
 /// thing**, for buttons and axes both), in `addon.toml`'s order. The first four keys are the axes' of format 6, kept.
@@ -464,6 +468,32 @@ pub const VALUES: &[ValueOut] = &[
     percent("throttle2", "THROTTLE2_AXIS_SET_EX1", 0.0, THROTTLE),
     percent("throttle3", "THROTTLE3_AXIS_SET_EX1", 0.0, THROTTLE),
     percent("throttle4", "THROTTLE4_AXIS_SET_EX1", 0.0, THROTTLE),
+    ValueOut {
+        covers: &[
+            "axis_throttle1",
+            "axis_throttle2",
+            "axis_throttle3",
+            "axis_throttle4",
+        ],
+        ..percent("axis_throttle", "AXIS_THROTTLE_SET", 0.0, AXIS_THROTTLE)
+    },
+    percent("axis_throttle1", "AXIS_THROTTLE1_SET", 0.0, AXIS_THROTTLE),
+    percent("axis_throttle2", "AXIS_THROTTLE2_SET", 0.0, AXIS_THROTTLE),
+    percent("axis_throttle3", "AXIS_THROTTLE3_SET", 0.0, AXIS_THROTTLE),
+    percent("axis_throttle4", "AXIS_THROTTLE4_SET", 0.0, AXIS_THROTTLE),
+    ValueOut {
+        covers: &[
+            "throttle1_set",
+            "throttle2_set",
+            "throttle3_set",
+            "throttle4_set",
+        ],
+        ..percent("throttle_set", "THROTTLE_SET", 0.0, PLAIN_THROTTLE)
+    },
+    percent("throttle1_set", "THROTTLE1_SET", 0.0, PLAIN_THROTTLE),
+    percent("throttle2_set", "THROTTLE2_SET", 0.0, PLAIN_THROTTLE),
+    percent("throttle3_set", "THROTTLE3_SET", 0.0, PLAIN_THROTTLE),
+    percent("throttle4_set", "THROTTLE4_SET", 0.0, PLAIN_THROTTLE),
     percent("mixture_set", "MIXTURE_SET", 0.0, (0, 16384)),
     percent("prop_pitch_set", "PROP_PITCH_SET", 0.0, (0, 16384)),
     // Its share of the pedal, not of the braking: the sim makes a curve of it (60 % is less than half the brakes).
@@ -992,6 +1022,27 @@ mod catalogue_command_tests {
             file.takes_value("axis_my_own", Some(&c)) && file.takes_value("MY_LEVER_SET", None)
         );
         assert!(!file.takes_value("MY_SETTING_TOGGLE", Some(&c)));
+    }
+
+    /// The sim's three families of throttles don't move the same things on every aircraft: none is another's name, each sends its own event.
+    #[test]
+    fn the_throttles_are_controls_of_their_own() {
+        let file =
+            sidestick_core::game::addon::AddonFile::parse(include_str!("../addon.toml")).unwrap();
+        for n in ["", "1", "2", "3", "4"] {
+            for (event, half) in [
+                (format!("THROTTLE{n}_AXIS_SET_EX1"), 0.0),
+                (format!("AXIS_THROTTLE{n}_SET"), 0.0),
+                (format!("THROTTLE{n}_SET"), 8192.0),
+            ] {
+                let said = file.value_named(&event).unwrap();
+                assert!(!said.is_twin(&event), "{event}");
+                let ours = VALUES.iter().find(|v| v.key == said.key).unwrap();
+                assert_eq!(ours.event, event);
+                assert_eq!(ours.sim_number(50.0), half, "{event}");
+                assert_eq!(ours.covers.len(), if n.is_empty() { 4 } else { 0 });
+            }
+        }
     }
 
     /// The catalogue's commands (its out entries, IDEAS.md "The add-on's catalogue", point 10): about the SDK's 1,900

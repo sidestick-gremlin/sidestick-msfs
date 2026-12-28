@@ -390,7 +390,6 @@ unit = "%"
 range = [0, 100]
 does = [{ set = 100 }, { hold = 100 }]
 covers = ["throttle1", "throttle2", "throttle3", "throttle4"]
-same = ["AXIS_THROTTLE_SET", "THROTTLE_SET"]
 start = true
 
 [[value_command]]
@@ -427,7 +426,6 @@ category = "Engine"
 unit = "%"
 range = [0, 100]
 does = [{ set = 100 }, { hold = 100 }]
-same = ["AXIS_THROTTLE1_SET", "THROTTLE1_SET"]
 
 [[value_command]]
 key = "throttle2"
@@ -436,7 +434,6 @@ category = "Engine"
 unit = "%"
 range = [0, 100]
 does = [{ set = 100 }, { hold = 100 }]
-same = ["AXIS_THROTTLE2_SET", "THROTTLE2_SET"]
 
 [[value_command]]
 key = "throttle3"
@@ -445,7 +442,6 @@ category = "Engine"
 unit = "%"
 range = [0, 100]
 does = [{ set = 100 }, { hold = 100 }]
-same = ["AXIS_THROTTLE3_SET", "THROTTLE3_SET"]
 
 [[value_command]]
 key = "throttle4"
@@ -454,7 +450,90 @@ category = "Engine"
 unit = "%"
 range = [0, 100]
 does = [{ set = 100 }, { hold = 100 }]
-same = ["AXIS_THROTTLE4_SET", "THROTTLE4_SET"]
+
+# The sim's two other families of throttles, controls of their own: what each moves depends on the aircraft (the A320neo's levers follow
+# the `_EX1` ones only).
+[[value_command]]
+key = "axis_throttle"
+event = "AXIS_THROTTLE_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+covers = ["axis_throttle1", "axis_throttle2", "axis_throttle3", "axis_throttle4"]
+
+[[value_command]]
+key = "axis_throttle1"
+event = "AXIS_THROTTLE1_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+
+[[value_command]]
+key = "axis_throttle2"
+event = "AXIS_THROTTLE2_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+
+[[value_command]]
+key = "axis_throttle3"
+event = "AXIS_THROTTLE3_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+
+[[value_command]]
+key = "axis_throttle4"
+event = "AXIS_THROTTLE4_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+
+[[value_command]]
+key = "throttle_set"
+event = "THROTTLE_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+covers = ["throttle1_set", "throttle2_set", "throttle3_set", "throttle4_set"]
+
+[[value_command]]
+key = "throttle1_set"
+event = "THROTTLE1_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+
+[[value_command]]
+key = "throttle2_set"
+event = "THROTTLE2_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+
+[[value_command]]
+key = "throttle3_set"
+event = "THROTTLE3_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
+
+[[value_command]]
+key = "throttle4_set"
+event = "THROTTLE4_SET"
+category = "Engine"
+unit = "%"
+range = [0, 100]
+does = [{ set = 100 }, { hold = 100 }]
 
 [[value_command]]
 key = "mixture_set"

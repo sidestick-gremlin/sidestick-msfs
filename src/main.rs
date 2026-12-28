@@ -12,7 +12,7 @@
 //! - `--record <file>`: everything the sim says, in the recorder's lines (replayed by hand on the test PC).
 //! - `--try <name>[|<unit>]` (with `--probe`, repeatable): a name of the user's, its value or the sim's exception printed.
 //! - `--radios <aircraft>`: the radio check ([`radios`]), what each step did to every radio, then a look at the cockpit.
-//! - `--gentle` (`--try` names read beside): the throttles, 30 % at most, engines running ([`simconnect::gentle`]).
+//! - `--gentle` (`--only <event>`, repeatable; `--try` names read beside): the throttles, 30 % at most, engines running ([`simconnect::gentle`]).
 //! - `--write <name>[|<unit>] <number>` (repeatable, `--try` names read before and after): a name set directly, watched 3 s,
 //!   put back ([`simconnect::write_names`]).
 //! - `--send-check` (with `--needs` if need be): the send probe ([`send_check`]): sends to the sim and reads back what it moved,
@@ -166,7 +166,7 @@ fn main() {
                 }
                 other => {
                     eprintln!(
-                        "unknown argument {other:?}: --probe, --send-check [--axes-only], --watch-lever <file> [--seconds <n>] [--try <name>|<unit>], --measure <aircraft> [--force] [--only <event>], --radios <aircraft> [--force], --gentle [--try <name>], --write <name>[|unit] <number> [--try <name>] [--force], --needs <SimConnect.dll>, --record <file>, --try <name>[|unit]"
+                        "unknown argument {other:?}: --probe, --send-check [--axes-only], --watch-lever <file> [--seconds <n>] [--try <name>|<unit>], --measure <aircraft> [--force] [--only <event>], --radios <aircraft> [--force], --gentle [--only <event>] [--try <name>], --write <name>[|unit] <number> [--try <name>] [--force], --needs <SimConnect.dll>, --record <file>, --try <name>[|unit]"
                     );
                     std::process::exit(2);
                 }
@@ -177,7 +177,7 @@ fn main() {
             return;
         }
         if gentle {
-            simconnect::gentle(options.needs, &options.tries);
+            simconnect::gentle(options.needs, &options.tries, &only);
             return;
         }
         if !writes.is_empty() {
