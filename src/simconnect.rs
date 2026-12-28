@@ -35,8 +35,8 @@ use crate::list::VARS;
 use crate::log::Log;
 use crate::translate::{In, Translator};
 
-/// The sims' exe names. MSFS 2020 (checked on a real PC, Steam); 2024's once it's checked on a PC that has it.
-const SIM_EXES: &[&str] = &["FlightSimulator.exe"];
+/// The sims' exe names: MSFS 2020's (checked on a real PC, Steam), then 2024's (from the sim's developer forum, not checked on a PC yet).
+const SIM_EXES: &[&str] = &["FlightSimulator.exe", "FlightSimulator2024.exe"];
 /// How often the sim's process is looked for, and checked still there.
 const SEARCH_EVERY: Duration = Duration::from_secs(3);
 
