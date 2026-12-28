@@ -52,7 +52,9 @@ $rustupHome = if ($env:RUSTUP_HOME) { $env:RUSTUP_HOME } else { Join-Path $env:U
 $env:CARGO_ENCODED_RUSTFLAGS = @(
     "--remap-path-prefix=$root=sidestick-msfs",
     "--remap-path-prefix=$cargoHome=cargo",
-    "--remap-path-prefix=$rustupHome=rustup"
+    "--remap-path-prefix=$rustupHome=rustup",
+    # Microsoft's C++ runtime inside the exe: a fresh PC may not have it, and the program then doesn't open at all.
+    '-Ctarget-feature=+crt-static'
 ) -join [char]0x1f
 $targetDir = Join-Path $root 'target\release-zip'
 cargo build --release --locked --bin msfs-telemetry --target-dir $targetDir
@@ -69,6 +71,12 @@ foreach ($encoding in @([System.Text.Encoding]::ASCII, [System.Text.Encoding]::U
             Stop-Release "the exe holds `"$word`": a path wasn't cut (--remap-path-prefix)."
         }
     }
+}
+
+# It opens on any PC: nothing asked from Microsoft's C++ runtime, which Windows doesn't promise.
+$imports = [System.Text.Encoding]::ASCII.GetString($bytes)
+foreach ($dll in 'VCRUNTIME140', 'MSVCP140', 'api-ms-win-crt') {
+    if ($imports.IndexOf($dll, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) { Stop-Release "the exe needs $dll (Microsoft's C++ runtime): crt-static didn't take." }
 }
 
 # 5. The licences of what the exe carries. One cargo-about can't place stops the build.
