@@ -7,8 +7,8 @@
 # the exe (its source paths cut to short names: no user name inside), addon.toml, catalogue.toml, CHANGELOG.md, LICENSE,
 # SIMCONNECT-PERMISSION.txt and THIRD_PARTY_LICENSES.html. Never SimConnect itself: the sim's.
 #
-# Publishing is by hand: a GitHub release tagged v<version>, that zip in it, never replaced once it's out. Then, in SideStick's repo,
-# tools\addons-list.ps1 signs the list with this same zip.
+# Once tried, SideStick's repo signs the list with this same zip (tools\addons-list.ps1). Publishing is a step of its own: a GitHub release tagged
+# v<version>, that zip in it, never replaced once it's out, then the list.
 param([switch] $Draft)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
